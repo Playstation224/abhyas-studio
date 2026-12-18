@@ -1,84 +1,825 @@
+
 (() => {
   "use strict";
-  const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  const STORE = "abhyasStudio.v1";
-  const subjects = [
-    {id:"math",name:"Mathematics",emoji:"➗",desc:"Patterns, numbers and problem-solving",color:"math"},
-    {id:"english",name:"English",emoji:"📖",desc:"Reading, writing and communication",color:"english"},
-    {id:"science",name:"Science",emoji:"🔬",desc:"Explore how the world works",color:"science"},
-    {id:"social",name:"Social Science",emoji:"🌍",desc:"People, places and the past",color:"social"}
+
+  const STORE = "abhyasStudio.v2";
+
+  const SUBJECTS = [
+    { id: "math", name: "Mathematics", icon: "📐" },
+    { id: "english", name: "English", icon: "📖" },
+    { id: "science", name: "Science", icon: "🔬" },
+    { id: "social", name: "Social Science", icon: "🌍" }
   ];
-  const lessons = [
-    {id:"fractions",subject:"math",title:"Understanding fractions",grade:[3,4,5,6],intro:"A fraction represents equal parts of a whole.",body:[["What is a fraction?","Imagine a roti or a pizza divided into equal pieces. If you take one of four equal pieces, you have one-fourth, written as 1/4."],["The two parts","The top number is the numerator. It tells how many parts we are talking about. The bottom number is the denominator. It tells how many equal parts make the whole."],["Remember","Fractions are only equal parts when the whole has been divided into pieces of the same size."]],question:"In the fraction 3/5, what does the 5 tell us?",options:["The number of selected parts","The number of equal parts in the whole","The size of the whole"],answer:1,explain:"Correct! The denominator (5) tells us that the whole is divided into five equal parts."},
-    {id:"patterns",subject:"math",title:"Discovering number patterns",grade:[1,2,3,4],intro:"A pattern follows a rule that repeats or changes in a predictable way.",body:[["Look for the rule","Consider 2, 4, 6, 8. Each number is 2 more than the one before it. The rule is add 2."],["Find what comes next","Using the same rule, the next number is 10. Try saying the rule aloud before continuing a pattern."],["Patterns are everywhere","You can find patterns in calendars, tiles, music and nature."]],question:"What comes next: 5, 10, 15, 20, …?",options:["21","25","30"],answer:1,explain:"Yes! The pattern adds 5 each time, so 20 + 5 = 25."},
-    {id:"photosynthesis",subject:"science",title:"How plants make food",grade:[5,6,7,8],intro:"Green plants make their own food through a process called photosynthesis.",body:[["What plants need","Plants use light energy from the Sun, water from the soil and carbon dioxide from the air. Chlorophyll, the green pigment in leaves, helps capture light energy."],["What happens","Inside leaf cells, photosynthesis uses these ingredients to make glucose, a type of sugar. Oxygen is released into the air."],["Why it matters","Photosynthesis supports plant growth and provides much of the oxygen and food energy that living things depend on." ]],question:"Which pigment helps leaves absorb light energy?",options:["Chlorophyll","Glucose","Oxygen"],answer:0,explain:"Correct! Chlorophyll is the green pigment that absorbs light energy."},
-    {id:"states",subject:"science",title:"The three common states of matter",grade:[4,5,6,7],intro:"Matter is anything that has mass and takes up space.",body:[["Solids","A solid usually keeps its own shape and volume. Ice, wood and a pencil are examples."],["Liquids","A liquid keeps its volume but takes the shape of its container. Water and milk are examples."],["Gases","A gas spreads out to fill the space available. Air and water vapour are examples. Heating and cooling can change matter from one state to another."]],question:"Which state of matter takes the shape of its container but keeps its volume?",options:["Solid","Liquid","Gas"],answer:1,explain:"That's right! A liquid takes the shape of its container while keeping its volume."},
-    {id:"parts-of-speech",subject:"english",title:"Nouns: naming words",grade:[2,3,4,5],intro:"A noun is a word used to name a person, place, animal, thing or idea.",body:[["Spot the noun","In the sentence “Mira reads a book”, Mira is a person and book is a thing. Both are nouns."],["Different kinds","Common nouns name general things, such as city or teacher. Proper nouns name particular people or places, such as Mira or Mumbai."],["Try it in a sentence","Look around you and name five things. Each name is a noun."]],question:"Which word is a proper noun?",options:["river","Mumbai","school"],answer:1,explain:"Correct! Mumbai is the name of a particular city, so it is a proper noun."},
-    {id:"reading",subject:"english",title:"Finding the main idea",grade:[4,5,6,7],intro:"The main idea is the most important point a paragraph communicates.",body:[["Read for meaning","After reading a paragraph, ask: what is this mostly about? The answer is often the main idea."],["Notice supporting details","Examples, facts and descriptions help explain the main idea. They are supporting details."],["Summarise simply","Try to explain the paragraph in one sentence without copying every detail."]],question:"What does the main idea tell you?",options:["The most important point","The longest word","Every small detail"],answer:0,explain:"Exactly. The main idea communicates the most important point."},
-    {id:"maps",subject:"social",title:"Reading a map",grade:[3,4,5,6],intro:"A map is a drawing of a place that helps us understand where things are.",body:[["Map symbols","Maps use symbols to represent features such as roads, rivers, buildings and parks. A legend explains what the symbols mean."],["Directions","North, south, east and west are the four main directions. Many maps show north with an arrow."],["Scale","A map scale helps compare a distance on the map with the real distance on the ground."]],question:"What explains the symbols used on a map?",options:["A legend or key","A title only","A compass needle"],answer:0,explain:"Correct! The legend, also called a key, explains map symbols."},
-    {id:"history-sources",subject:"social",title:"How we learn about the past",grade:[5,6,7,8],intro:"Historians use evidence from different sources to understand the past.",body:[["Sources of history","Coins, buildings, tools, letters, photographs and written records can all provide clues about earlier times."],["Ask questions","Historians consider who created a source, when it was made and why it might have been created."],["Compare evidence","Using more than one source can help build a fuller picture. Sources may show different points of view."]],question:"Which of these can be a historical source?",options:["An old coin","Only a modern textbook","A made-up story presented as fact"],answer:0,explain:"Yes! An old coin can provide evidence about the time and place where it was used."}
-  ];
-  const glossary = {
-    science:[
-      {word:"Photosynthesis",hi:"प्रकाश संश्लेषण",mr:"प्रकाशसंश्लेषण",meaning:"The process by which green plants use light energy to make food.",example:"A green leaf carries out photosynthesis when it receives light, water and carbon dioxide."},
-      {word:"Chlorophyll",hi:"क्लोरोफिल",mr:"हरितद्रव्य",meaning:"The green pigment in plants that absorbs light energy.",example:"Chlorophyll gives many leaves their green colour."},
-      {word:"Chloroplast",hi:"हरितलवक",mr:"हरितलवक",meaning:"A structure in plant cells where photosynthesis takes place.",example:"Chloroplasts are found in many green plant cells."},
-      {word:"Stomata",hi:"रंध्र",mr:"पर्णरंध्रे",meaning:"Tiny openings, often on leaves, that allow gases to move in and out.",example:"Carbon dioxide can enter a leaf through its stomata."},
-      {word:"Glucose",hi:"ग्लूकोज़",mr:"ग्लुकोज",meaning:"A simple sugar that plants can make during photosynthesis.",example:"Plants use glucose for energy and growth."},
-      {word:"Evaporation",hi:"वाष्पीकरण",mr:"बाष्पीभवन",meaning:"The change of a liquid into a gas at its surface.",example:"A puddle may slowly disappear as water evaporates."}
-    ],
-    math:[
-      {word:"Numerator",hi:"अंश",mr:"अंश",meaning:"The top number in a fraction; it counts the selected parts.",example:"In 3/5, the numerator is 3."},
-      {word:"Denominator",hi:"हर",mr:"छेद",meaning:"The bottom number in a fraction; it tells the number of equal parts.",example:"In 3/5, the denominator is 5."},
-      {word:"Product",hi:"गुणनफल",mr:"गुणाकार",meaning:"The answer you get when you multiply numbers.",example:"The product of 3 and 4 is 12."},
-      {word:"Perimeter",hi:"परिमाप",mr:"परिमिती",meaning:"The total distance around the outside of a shape.",example:"Add all side lengths to find a polygon's perimeter."}
-    ],
-    english:[
-      {word:"Noun",hi:"संज्ञा",mr:"नाम",meaning:"A word that names a person, place, animal, thing or idea.",example:"Teacher, Pune and kindness are nouns."},
-      {word:"Verb",hi:"क्रिया",mr:"क्रियापद",meaning:"A word that expresses an action or state.",example:"Run, think and is are verbs."},
-      {word:"Adjective",hi:"विशेषण",mr:"विशेषण",meaning:"A word that describes a noun or pronoun.",example:"In “a bright star”, bright is an adjective."}
-    ]
+
+  const BOARDS = {
+    CBSE: "NCERT / CBSE",
+    ICSE: "ICSE",
+    MAHARASHTRA: "Maharashtra SSC"
   };
-  const defaultState = {name:"",grade:"6",board:"CBSE",language:"en",theme:"light",lessons:[],quizCount:0,notes:[],flashcards:[],activity:[]};
-  let state = loadState(), currentLesson = null, quiz = null, lastWord = null;
-  function loadState(){try{return {...defaultState,...JSON.parse(localStorage.getItem(STORE)||"{}")}}catch{return {...defaultState}}}
-  function saveState(){localStorage.setItem(STORE,JSON.stringify(state))}
-  function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300)}
-  function logActivity(text){state.activity.unshift({text,date:new Date().toLocaleDateString()});state.activity=state.activity.slice(0,12);saveState()}
-  function subjectName(id){return subjects.find(s=>s.id===id)?.name||id}
-  function setPage(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${page}`));$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"});if(page==="progress")renderProgress();if(page==="notebook")renderNotebook()}
-  function applyLanguage(lang){state.language=lang;document.documentElement.lang=lang;document.documentElement.dir="ltr";$("#languageSelect").value=lang;$("#setupLanguage").value=lang;const dict=window.ABHAYAS_TRANSLATIONS?.[lang]||window.ABHAYAS_TRANSLATIONS.en;$$("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.textContent=dict[key]});saveState()}
-  function applyTheme(){document.body.classList.toggle("dark",state.theme==="dark");$("#themeToggle").textContent=state.theme==="dark"?"☀":"☾"}
-  function renderSetup(){for(let n=1;n<=12;n++){const opt=document.createElement("option");opt.value=n;opt.textContent=`Grade ${n}`;$("#gradeSelect").append(opt)}$("#gradeSelect").value=state.grade;$("#boardSelect").value=state.board;$("#learnerName").value=state.name;$("#welcomeName").textContent=state.name?`Hello, ${state.name}!`:"Hello, learner!";$("#learnerGreeting").textContent=state.name?`${state.name}, ready to learn?`:"Ready to learn?";applyLanguage(state.language);applyTheme()}
-  function subjectCard(s){return `<button class="subject-card" data-subject="${s.id}"><span class="subject-emoji">${s.emoji}</span><strong>${s.name}</strong><small>${s.desc}</small></button>`}
-  function renderSubjects(){$("#homeSubjects").innerHTML=subjects.map(subjectCard).join("");$("#subjectFilter").innerHTML='<option value="all">All subjects</option>'+subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");$("#quizSubjectButtons").innerHTML=subjects.map(s=>`<button data-quiz-subject="${s.id}">${s.emoji} ${s.name}</button>`).join("")}
-  function renderLessons(){const subject=$("#subjectFilter").value,term=$("#topicSearch").value.trim().toLowerCase(),grade=Number(state.grade);const filtered=lessons.filter(l=>(subject==="all"||l.subject===subject)&&(!term||l.title.toLowerCase().includes(term)||l.intro.toLowerCase().includes(term)));$("#lessonGrid").innerHTML=filtered.length?filtered.map(l=>{const s=subjects.find(x=>x.id===l.subject);return `<article class="lesson-card"><span class="lesson-emoji">${s.emoji}</span><span class="eyebrow">${s.name} · Grades ${l.grade.join(", ")}</span><h3>${l.title}</h3><p>${l.intro}</p><button class="text-button" data-open-lesson="${l.id}">Open lesson →</button></article>`}).join(""):'<div class="panel">No topics match your search. Try another word or subject.</div>'}
-  function openLesson(id){currentLesson=lessons.find(l=>l.id===id);if(!currentLesson)return;const s=subjects.find(x=>x.id===currentLesson.subject);$("#lessonSubjectLabel").textContent=s.name.toUpperCase();$("#lessonTitle").textContent=currentLesson.title;$("#lessonIntro").textContent=currentLesson.intro;$("#lessonBody").innerHTML=currentLesson.body.map(([h,p])=>`<h2>${h}</h2><p>${p}</p>`).join("")+`<div class="concept-box"><strong>Key idea:</strong> ${currentLesson.intro}</div>`;$("#lessonQuestion").textContent=currentLesson.question;$("#lessonOptions").innerHTML=currentLesson.options.map((o,i)=>`<button class="answer-option" data-lesson-answer="${i}">${o}</button>`).join("");$("#lessonFeedback").textContent="";$("#markLesson").textContent=state.lessons.includes(id)?"Explored ✓":"Mark as explored ✓";setPage("lesson")}
-  function markLesson(){if(!currentLesson)return;if(!state.lessons.includes(currentLesson.id)){state.lessons.push(currentLesson.id);logActivity(`Explored: ${currentLesson.title}`)}$("#markLesson").textContent="Explored ✓";toast("Lesson added to your progress!")}
-  function startQuiz(subject){const pool=lessons.filter(l=>l.subject===subject);quiz={pool,index:0,correct:0,answered:false};showQuizQuestion()}
-  function showQuizQuestion(){const q=quiz.pool[quiz.index];$("#quizTitle").textContent=subjectName(q.subject)+" practice";$("#quizCounter").textContent=`Question ${quiz.index+1} of ${quiz.pool.length}`;$("#quizArea").innerHTML=`<p class="quiz-question">${q.question}</p><div class="answer-options">${q.options.map((o,i)=>`<button class="answer-option" data-quiz-answer="${i}">${o}</button>`).join("")}</div><div id="quizFeedback" class="feedback" role="status"></div>`;quiz.answered=false}
-  function answerQuiz(index){if(!quiz||quiz.answered)return;quiz.answered=true;const q=quiz.pool[quiz.index],correct=index===q.answer;state.quizCount++;if(correct)quiz.correct++;saveState();$$("[data-quiz-answer]").forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");else if(i===index)b.classList.add("incorrect")});$("#quizFeedback").textContent=correct?"Correct! "+q.explain:"Good try. "+q.explain;$("#quizFeedback").insertAdjacentHTML("afterend",'<button class="button button-small" id="nextQuiz" style="margin-top:12px">Next →</button>');$("#nextQuiz").addEventListener("click",()=>{quiz.index++;if(quiz.index<quiz.pool.length)showQuizQuestion();else{$("#quizTitle").textContent="Practice complete!";$("#quizCounter").textContent="Finished";$("#quizArea").innerHTML=`<h2>You got ${quiz.correct} out of ${quiz.pool.length} correct.</h2><p>Every attempt is useful practice. You can try another subject whenever you like.</p><button class="button" id="againQuiz">Choose another subject</button>`;$("#againQuiz").addEventListener("click",renderQuizStart);logActivity(`Finished ${subjectName(q.subject)} practice`)}})}
-  function renderQuizStart(){$("#quizTitle").textContent="Ready for a question?";$("#quizCounter").textContent="Quick quiz";$("#quizArea").innerHTML='<p>Choose a subject to begin a short practice round.</p><div class="quiz-subjects" id="quizSubjectButtons"></div>';$("#quizSubjectButtons").innerHTML=subjects.map(s=>`<button data-quiz-subject="${s.id}">${s.emoji} ${s.name}</button>`).join("")}
-  function renderGlossary(){const topic=$("#glossaryTopic").value,term=$("#glossarySearch").value.trim().toLowerCase(),lang=state.language;const rows=glossary[topic].filter(x=>!term||x.word.toLowerCase().includes(term)||x.meaning.toLowerCase().includes(term));$("#glossaryList").innerHTML=rows.map((x,i)=>`<div class="glossary-item"><div><strong>${x.word}</strong><small>${x.meaning}</small></div><button data-word="${x.word}" aria-label="Explore ${x.word}">Explore</button><button data-speak="${x.word}" aria-label="Read ${x.word} aloud">🔊</button></div>`).join("")||'<p class="muted">No matching words found.</p>';window.currentGlossary=rows}
-  function showWord(word){const all=Object.values(glossary).flat(),item=all.find(x=>x.word===word);if(!item)return;lastWord=item;$("#dialogWord").textContent=item.word;$("#dialogMeaning").textContent=item.meaning;$("#dialogTranslation").textContent=`Hindi: ${item.hi} · Marathi: ${item.mr}`;$("#dialogExample").textContent=item.example;const d=$("#wordDialog");if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
-  function speak(text,lang=state.language){if(!("speechSynthesis"in window)){ $("#speechStatus").textContent="Speech is not supported by this browser. You can still read the text on screen.";toast("Speech is not available in this browser.");return}speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text);utter.lang=({en:"en-IN",hi:"hi-IN",mr:"mr-IN"})[lang]||"en-IN";utter.onstart=()=>$("#speechStatus").textContent="Speaking…";utter.onend=()=>$("#speechStatus").textContent="Finished reading.";utter.onerror=()=>$("#speechStatus").textContent="Speech could not start. Check your device's speech settings.";speechSynthesis.speak(utter)}
-  function renderNotebook(){$("#notesList").innerHTML=state.notes.length?state.notes.map(n=>`<div class="saved-item"><strong>${escapeHTML(n.title)}</strong><p>${escapeHTML(n.body)}</p><button class="text-button danger-text" data-delete-note="${n.id}">Delete</button></div>`).join(""):'<p class="muted">Your saved notes will appear here.</p>';$("#flashcardList").innerHTML=state.flashcards.length?state.flashcards.map(f=>`<div class="flashcard" data-card="${f.id}"><strong>${escapeHTML(f.q)}</strong><div class="answer">${escapeHTML(f.a)}</div><button class="text-button" data-reveal="${f.id}">Show answer</button> <button class="text-button danger-text" data-delete-card="${f.id}">Delete</button></div>`).join(""):'<p class="muted">Your flashcards will appear here.</p>'}
-  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-  function renderProgress(){$("#statLessons").textContent=state.lessons.length;$("#statQuizzes").textContent=state.quizCount;$("#statNotes").textContent=state.notes.length;$("#activityList").innerHTML=state.activity.length?state.activity.map(a=>`<div class="activity-row"><span>${escapeHTML(a.text)}</span><small>${escapeHTML(a.date)}</small></div>`).join(""):'<p class="muted">Your learning activity will appear here.</p>'}
-  function bindEvents(){
-    document.addEventListener("click",e=>{const nav=e.target.closest("[data-page]");if(nav)setPage(nav.dataset.page);const go=e.target.closest("[data-go]");if(go)setPage(go.dataset.go);const sub=e.target.closest("[data-subject]");if(sub){$("#subjectFilter").value=sub.dataset.subject;renderLessons();setPage("learn")}const open=e.target.closest("[data-open-lesson]");if(open)openLesson(open.dataset.openLesson);const qa=e.target.closest("[data-quiz-answer]");if(qa)answerQuiz(Number(qa.dataset.quizAnswer));const qs=e.target.closest("[data-quiz-subject]");if(qs)startQuiz(qs.dataset.quizSubject);const word=e.target.closest("[data-word]");if(word)showWord(word.dataset.word);const sp=e.target.closest("[data-speak]");if(sp){const item=Object.values(glossary).flat().find(x=>x.word===sp.dataset.speak);if(item)speak(item.word+". "+item.meaning)}const reveal=e.target.closest("[data-reveal]");if(reveal){const card=$(`[data-card="${reveal.dataset.reveal}"]`);card.classList.toggle("revealed");reveal.textContent=card.classList.contains("revealed")?"Hide answer":"Show answer"}const dn=e.target.closest("[data-delete-note]");if(dn){state.notes=state.notes.filter(n=>n.id!==dn.dataset.deleteNote);saveState();renderNotebook()}const dc=e.target.closest("[data-delete-card]");if(dc){state.flashcards=state.flashcards.filter(f=>f.id!==dc.dataset.deleteCard);saveState();renderNotebook()}});
-    $("#saveSetup").addEventListener("click",()=>{state.name=$("#learnerName").value.trim().slice(0,24);state.grade=$("#gradeSelect").value;state.board=$("#boardSelect").value;applyLanguage($("#setupLanguage").value);$("#welcomeName").textContent=state.name?`Hello, ${state.name}!`:"Hello, learner!";$("#learnerGreeting").textContent=state.name?`${state.name}, ready to learn?`:"Ready to learn?";saveState();$("#setupMessage").textContent="Your settings have been saved on this device.";toast("Learning settings saved!")});
-    $("#languageSelect").addEventListener("change",e=>{applyLanguage(e.target.value);$("#setupLanguage").value=e.target.value});
-    $("#themeToggle").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";applyTheme();saveState()});
-    $("#subjectFilter").addEventListener("change",renderLessons);$("#topicSearch").addEventListener("input",renderLessons);
-    $("#markLesson").addEventListener("click",markLesson);$("#backToLearn").addEventListener("click",()=>setPage("learn"));$("#lessonReadAloud").addEventListener("click",()=>currentLesson&&speak(currentLesson.title+". "+currentLesson.intro+" "+currentLesson.body.map(x=>x.join(". ")).join(". "),"en"));
-    $("#lessonOptions").addEventListener("click",e=>{const b=e.target.closest("[data-lesson-answer]");if(!b||!currentLesson)return;const correct=Number(b.dataset.lessonAnswer)===currentLesson.answer;$$("[data-lesson-answer]").forEach((x,i)=>{x.disabled=true;if(i===currentLesson.answer)x.classList.add("correct");else if(x===b)x.classList.add("incorrect")});$("#lessonFeedback").textContent=correct?"Well done! "+currentLesson.explain:"Good effort. "+currentLesson.explain});
-    $("#glossaryTopic").addEventListener("change",renderGlossary);$("#glossarySearch").addEventListener("input",renderGlossary);$("#dialogSpeak").addEventListener("click",()=>lastWord&&speak(lastWord.word+". "+lastWord.meaning));$("#closeDialog").addEventListener("click",()=>$("#wordDialog").close());
-    $("#addNote").addEventListener("click",()=>{const title=$("#noteTitle").value.trim(),body=$("#noteBody").value.trim();if(!title||!body){toast("Add a title and note first.");return}state.notes.unshift({id:crypto.randomUUID?.()||String(Date.now()),title,body});$("#noteTitle").value="";$("#noteBody").value="";saveState();logActivity(`Saved note: ${title}`);renderNotebook();toast("Note saved!")});
-    $("#addFlashcard").addEventListener("click",()=>{const q=$("#flashQuestion").value.trim(),a=$("#flashAnswer").value.trim();if(!q||!a){toast("Add both a question and answer.");return}state.flashcards.unshift({id:crypto.randomUUID?.()||String(Date.now()),q,a});$("#flashQuestion").value="";$("#flashAnswer").value="";saveState();renderNotebook();toast("Flashcard created!")});
-    $("#resetProgress").addEventListener("click",()=>{if(confirm("Reset lessons, quiz activity, notes and flashcards stored on this device? This cannot be undone.")){state={...defaultState,grade:state.grade,board:state.board,language:state.language,theme:state.theme,name:state.name};saveState();renderProgress();renderNotebook();toast("Device progress reset.")}});
+
+  // Initial illustrative syllabus records.
+  // Expand and verify against official board documents before launch.
+  const SYLLABUS = [
+    {
+      id: "fractions",
+      board: "CBSE",
+      grade: 6,
+      subject: "math",
+      chapter: "Fractions",
+      topic: "Understanding fractions",
+      objective: "Identify and compare fractions.",
+      difficulty: "Beginner",
+      duration: 10,
+      question: "Which fraction is equivalent to 1/2?",
+      options: ["2/4", "1/3", "3/5", "2/3"],
+      answer: 0,
+      explanation: "2/4 simplifies to 1/2."
+    },
+    {
+      id: "integers",
+      board: "CBSE",
+      grade: 6,
+      subject: "math",
+      chapter: "Integers",
+      topic: "Positive and negative numbers",
+      objective: "Understand integers on a number line.",
+      difficulty: "Beginner",
+      duration: 12,
+      question: "What is -3 + 7?",
+      options: ["-10", "4", "-4", "10"],
+      answer: 1,
+      explanation: "Starting at -3 and moving 7 places right gives 4."
+    },
+    {
+      id: "algebra",
+      board: "CBSE",
+      grade: 7,
+      subject: "math",
+      chapter: "Algebra",
+      topic: "Simple expressions",
+      objective: "Recognise variables and expressions.",
+      difficulty: "Intermediate",
+      duration: 12,
+      question: "If x = 4, what is 2x + 3?",
+      options: ["8", "10", "11", "14"],
+      answer: 2,
+      explanation: "2 × 4 + 3 = 11."
+    },
+    {
+      id: "ratio",
+      board: "ICSE",
+      grade: 7,
+      subject: "math",
+      chapter: "Ratio and Proportion",
+      topic: "Equivalent ratios",
+      objective: "Compare quantities using ratios.",
+      difficulty: "Intermediate",
+      duration: 12,
+      question: "What is the simplest form of 8:12?",
+      options: ["2:3", "3:2", "4:5", "1:3"],
+      answer: 0,
+      explanation: "Divide both terms by 4 to get 2:3."
+    },
+    {
+      id: "matter",
+      board: "CBSE",
+      grade: 6,
+      subject: "science",
+      chapter: "Materials Around Us",
+      topic: "Properties of materials",
+      objective: "Classify materials by observable properties.",
+      difficulty: "Beginner",
+      duration: 10,
+      question: "Which material is transparent?",
+      options: ["Clear glass", "Wood", "Cardboard", "Stone"],
+      answer: 0,
+      explanation: "Clear glass allows light to pass through."
+    },
+    {
+      id: "photosynthesis",
+      board: "CBSE",
+      grade: 7,
+      subject: "science",
+      chapter: "Nutrition in Plants",
+      topic: "Photosynthesis",
+      objective: "Explain how plants prepare food.",
+      difficulty: "Intermediate",
+      duration: 15,
+      question: "Which gas do plants absorb during photosynthesis?",
+      options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+      answer: 2,
+      explanation: "Plants use carbon dioxide, water and light energy to make food."
+    },
+    {
+      id: "cells",
+      board: "ICSE",
+      grade: 8,
+      subject: "science",
+      chapter: "Cell Biology",
+      topic: "Cell structure",
+      objective: "Identify major cell structures.",
+      difficulty: "Intermediate",
+      duration: 15,
+      question: "Which structure controls many cell activities?",
+      options: ["Nucleus", "Cell wall", "Vacuole", "Cytoplasm"],
+      answer: 0,
+      explanation: "The nucleus contains genetic material and helps regulate cell activities."
+    },
+    {
+      id: "grammar",
+      board: "CBSE",
+      grade: 6,
+      subject: "english",
+      chapter: "Grammar",
+      topic: "Parts of speech",
+      objective: "Identify nouns, verbs and adjectives.",
+      difficulty: "Beginner",
+      duration: 10,
+      question: "Which word is an adjective?",
+      options: ["Quickly", "Beautiful", "Run", "Teacher"],
+      answer: 1,
+      explanation: "Beautiful describes a noun, so it is an adjective."
+    },
+    {
+      id: "comprehension",
+      board: "ICSE",
+      grade: 8,
+      subject: "english",
+      chapter: "Reading Skills",
+      topic: "Reading comprehension",
+      objective: "Identify the main idea of a passage.",
+      difficulty: "Intermediate",
+      duration: 15,
+      question: "What is the main idea of a passage?",
+      options: [
+        "Its central message",
+        "Its longest word",
+        "Its final punctuation",
+        "Its page number"
+      ],
+      answer: 0,
+      explanation: "The main idea is what the passage is mostly about."
+    },
+    {
+      id: "history",
+      board: "MAHARASHTRA",
+      grade: 7,
+      subject: "social",
+      chapter: "History",
+      topic: "Sources of history",
+      objective: "Recognise different historical sources.",
+      difficulty: "Beginner",
+      duration: 12,
+      question: "Which is an archaeological source?",
+      options: ["An ancient coin", "A modern advert", "A weather forecast", "A video game"],
+      answer: 0,
+      explanation: "Ancient coins are material evidence used to study the past."
+    },
+    {
+      id: "maps",
+      board: "MAHARASHTRA",
+      grade: 8,
+      subject: "social",
+      chapter: "Geography",
+      topic: "Maps and directions",
+      objective: "Interpret basic map symbols and directions.",
+      difficulty: "Beginner",
+      duration: 12,
+      question: "Which direction is opposite to north?",
+      options: ["East", "West", "South", "North-east"],
+      answer: 2,
+      explanation: "South is opposite to north."
+    }
+  ];
+
+  const defaults = {
+    name: "",
+    grade: "6",
+    board: "CBSE",
+    language: "en",
+    theme: "dark",
+    dailyGoal: 3,
+    completed: [],
+    mistakes: [],
+    revision: [],
+    answers: {},
+    notes: [],
+    flashcards: [],
+    studyDates: [],
+    activity: [],
+    quizCount: 0
+  };
+
+  function load() {
+    try {
+      return {
+        ...defaults,
+        ...JSON.parse(localStorage.getItem(STORE) || "{}")
+      };
+    } catch {
+      return { ...defaults };
+    }
   }
-  function init(){renderSetup();renderSubjects();renderLessons();renderQuizStart();renderGlossary();renderNotebook();bindEvents();$("#year").textContent=new Date().getFullYear();if(state.activity.length){const last=state.activity[0];$("#continueCard").innerHTML=`<div class="continue-symbol">📘</div><div><strong>${escapeHTML(last.text)}</strong><p>${escapeHTML(last.date)}</p></div><button class="button button-small" data-go="learn">Continue</button>`}}
+
+  let state = load();
+  let currentQuestion = null;
+
+  function save() {
+    localStorage.setItem(STORE, JSON.stringify(state));
+  }
+
+  const $ = selector => document.querySelector(selector);
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function toast(message) {
+    const element = $("#toast");
+    if (!element) return;
+
+    element.textContent = message;
+    element.classList.add("show");
+
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => {
+      element.classList.remove("show");
+    }, 2500);
+  }
+
+  function recordActivity(message) {
+    state.activity.unshift({
+      message,
+      date: new Date().toLocaleDateString()
+    });
+
+    state.activity = state.activity.slice(0, 30);
+    save();
+  }
+
+  function recordStudyDay() {
+    const today = new Date().toISOString().slice(0, 10);
+
+    if (!state.studyDates.includes(today)) {
+      state.studyDates.push(today);
+      save();
+    }
+  }
+
+  function getStreak() {
+    const dates = new Set(state.studyDates);
+    let streak = 0;
+    const date = new Date();
+
+    if (!dates.has(date.toISOString().slice(0, 10))) {
+      date.setDate(date.getDate() - 1);
+    }
+
+    while (dates.has(date.toISOString().slice(0, 10))) {
+      streak++;
+      date.setDate(date.getDate() - 1);
+    }
+
+    return streak;
+  }
+
+  function getSyllabus() {
+    return SYLLABUS.filter(item =>
+      item.board === state.board &&
+      item.grade === Number(state.grade)
+    );
+  }
+
+  function getSubjectName(id) {
+    return SUBJECTS.find(subject => subject.id === id)?.name || id;
+  }
+
+  function getCompletedCount() {
+    return state.completed.length;
+  }
+
+  function getDailyCompleted() {
+    const today = new Date().toISOString().slice(0, 10);
+
+    return state.completed.filter(id => {
+      const item = state.answers[id];
+      return item && item.date === today;
+    }).length;
+  }
+
+  function renderProfile() {
+    const name = $("#studentName");
+    const grade = $("#studentGrade");
+    const board = $("#studentBoard");
+    const language = $("#studentLanguage");
+
+    if (name) name.value = state.name;
+    if (grade) grade.value = state.grade;
+    if (board) board.value = state.board;
+    if (language) language.value = state.language;
+  }
+
+  function renderDashboard() {
+    const total = state.dailyGoal;
+    const completed = Math.min(getDailyCompleted(), total);
+    const percentage = Math.round(completed / total * 100);
+
+    const daily = $("#dailyPlanSummary");
+    if (daily) {
+      daily.innerHTML = `
+        <strong>${completed} / ${total}</strong>
+        <span>daily activities completed</span>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${percentage}%"></div>
+        </div>
+      `;
+    }
+
+    const streak = $("#studyStreak");
+    if (streak) streak.textContent = getStreak();
+
+    const lessons = $("#lessonsCompleted");
+    if (lessons) lessons.textContent = getCompletedCount();
+
+    const questions = $("#questionsAnswered");
+    if (questions) questions.textContent = state.quizCount;
+
+    const subjects = $("#subjectGrid");
+    if (subjects) {
+      subjects.innerHTML = SUBJECTS.map(subject => `
+        <button class="subject-card" data-subject="${subject.id}">
+          <span class="subject-emoji">${subject.icon}</span>
+          <strong>${subject.name}</strong>
+          <small>Explore your lessons</small>
+        </button>
+      `).join("");
+    }
+
+    renderDailyPlan();
+    renderMastery();
+  }
+
+  function renderDailyPlan() {
+    const container = $("#dailyPlan");
+    if (!container) return;
+
+    const lessons = getSyllabus();
+    const remaining = lessons.filter(item =>
+      !state.completed.includes(item.id)
+    );
+
+    const suggestions = remaining.slice(0, 3);
+
+    container.innerHTML = suggestions.length
+      ? suggestions.map(item => `
+          <div class="activity-row">
+            <span>${escapeHTML(item.chapter)} — ${escapeHTML(item.topic)}</span>
+            <button class="button button-small"
+              data-open-lesson="${item.id}">Start</button>
+          </div>
+        `).join("")
+      : `<p>You've completed all the available sample lessons for this selection. Excellent work!</p>`;
+  }
+
+  function renderMastery() {
+    const container = $("#masteryMap");
+    if (!container) return;
+
+    const lessons = getSyllabus();
+
+    if (!lessons.length) {
+      container.innerHTML = "<p>No sample lessons are currently available for this selection.</p>";
+      return;
+    }
+
+    container.innerHTML = lessons.map(item => {
+      const done = state.completed.includes(item.id);
+      const attempts = state.answers[item.id]?.attempts || 0;
+
+      return `
+        <div class="activity-row">
+          <span>
+            <strong>${escapeHTML(item.chapter)}</strong>
+            <small>${escapeHTML(item.topic)}</small>
+          </span>
+          <span>${done ? "✓ Completed" : attempts ? "Practised" : "Not started"}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderSyllabus() {
+    const container = $("#syllabusList");
+    if (!container) return;
+
+    const lessons = getSyllabus();
+
+    container.innerHTML = lessons.length
+      ? lessons.map(item => `
+          <article class="lesson-card">
+            <span class="pill">${escapeHTML(item.difficulty)}</span>
+            <h3>${escapeHTML(item.chapter)}</h3>
+            <p>${escapeHTML(item.topic)}</p>
+            <p>${escapeHTML(item.objective)}</p>
+            <small>${item.duration} minutes</small>
+            <button class="button button-small"
+              data-open-lesson="${item.id}">Study topic</button>
+          </article>
+        `).join("")
+      : `<p>No sample topics available yet for this board and grade. More verified content is being prepared.</p>`;
+  }
+
+  function renderRevision() {
+    const container = $("#revisionList");
+    if (!container) return;
+
+    const due = state.revision.filter(item =>
+      item.due <= Date.now()
+    );
+
+    container.innerHTML = due.length
+      ? due.map(item => {
+          const lesson = SYLLABUS.find(entry => entry.id === item.id);
+          if (!lesson) return "";
+
+          return `
+            <div class="activity-row">
+              <span>${escapeHTML(lesson.chapter)}</span>
+              <button class="button button-small"
+                data-open-lesson="${lesson.id}">Revise</button>
+            </div>
+          `;
+        }).join("")
+      : "<p>Nothing is due for revision right now. Keep learning!</p>";
+  }
+
+  function scheduleRevision(id) {
+    const existing = state.revision.find(item => item.id === id);
+
+    if (existing) {
+      existing.due = Date.now() + 24 * 60 * 60 * 1000;
+    } else {
+      state.revision.push({
+        id,
+        due: Date.now() + 24 * 60 * 60 * 1000
+      });
+    }
+
+    save();
+  }
+
+  function openLesson(id) {
+    const lesson = SYLLABUS.find(item => item.id === id);
+    if (!lesson) return;
+
+    currentQuestion = lesson;
+
+    const title = $("#lessonTitle");
+    const intro = $("#lessonIntro");
+    const body = $("#lessonBody");
+
+    if (title) title.textContent = lesson.chapter;
+    if (intro) intro.textContent = lesson.objective;
+
+    if (body) {
+      body.innerHTML = `
+        <h2>${escapeHTML(lesson.topic)}</h2>
+        <p>${escapeHTML(lesson.explanation || lesson.objective)}</p>
+        <div class="concept-box">
+          <strong>Learning objective</strong>
+          <p>${escapeHTML(lesson.objective)}</p>
+        </div>
+        <h2>Knowledge check</h2>
+        <p>${escapeHTML(lesson.question)}</p>
+        <div id="lessonQuestionOptions" class="answer-options">
+          ${lesson.options.map((option, index) => `
+            <button class="answer-option" data-answer="${index}">
+              ${escapeHTML(option)}
+            </button>
+          `).join("")}
+        </div>
+        <p id="lessonFeedback" class="feedback" aria-live="polite"></p>
+      `;
+    }
+
+    showPage("lessonPage");
+  }
+
+  function answerQuestion(index) {
+    if (!currentQuestion) return;
+
+    const correct = index === currentQuestion.answer;
+    const feedback = $("#lessonFeedback");
+
+    state.quizCount++;
+
+    const previous = state.answers[currentQuestion.id] || {
+      attempts: 0,
+      correct: 0
+    };
+
+    previous.attempts++;
+    if (correct) previous.correct++;
+    previous.date = new Date().toISOString().slice(0, 10);
+
+    state.answers[currentQuestion.id] = previous;
+
+    if (correct) {
+      if (!state.completed.includes(currentQuestion.id)) {
+        state.completed.push(currentQuestion.id);
+      }
+
+      state.mistakes = state.mistakes.filter(id =>
+        id !== currentQuestion.id
+      );
+
+      scheduleRevision(currentQuestion.id);
+      recordStudyDay();
+      recordActivity(`Completed ${currentQuestion.chapter}`);
+    } else if (!state.mistakes.includes(currentQuestion.id)) {
+      state.mistakes.push(currentQuestion.id);
+      recordActivity(`Needs more practice: ${currentQuestion.chapter}`);
+    }
+
+    save();
+
+    if (feedback) {
+      feedback.textContent = correct
+        ? `Correct! ${currentQuestion.explanation}`
+        : `Not quite. ${currentQuestion.explanation}`;
+    }
+
+    document.querySelectorAll("[data-answer]").forEach(button => {
+      const choice = Number(button.dataset.answer);
+
+      button.disabled = true;
+
+      if (choice === currentQuestion.answer) {
+        button.classList.add("correct");
+      } else if (choice === index) {
+        button.classList.add("incorrect");
+      }
+    });
+
+    renderDashboard();
+    renderRevision();
+  }
+
+  function renderMistakes() {
+    const container = $("#mistakeList");
+    if (!container) return;
+
+    const lessons = state.mistakes
+      .map(id => SYLLABUS.find(item => item.id === id))
+      .filter(Boolean);
+
+    container.innerHTML = lessons.length
+      ? lessons.map(item => `
+          <div class="saved-item">
+            <strong>${escapeHTML(item.chapter)}</strong>
+            <p>${escapeHTML(item.topic)}</p>
+            <button class="button button-small"
+              data-open-lesson="${item.id}">Try again</button>
+          </div>
+        `).join("")
+      : "<p>No saved mistakes yet. Keep practising!</p>";
+  }
+
+  function renderProgress() {
+    const container = $("#progressSummary");
+    if (!container) return;
+
+    container.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>📚</span>
+          <strong>${getCompletedCount()}</strong>
+          <small>Lessons completed</small>
+        </div>
+        <div class="stat-card">
+          <span>🔥</span>
+          <strong>${getStreak()}</strong>
+          <small>Study-day streak</small>
+        </div>
+        <div class="stat-card">
+          <span>✍️</span>
+          <strong>${state.quizCount}</strong>
+          <small>Questions attempted</small>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderActivity() {
+    const container = $("#activityList");
+    if (!container) return;
+
+    container.innerHTML = state.activity.length
+      ? state.activity.map(item => `
+          <div class="activity-row">
+            <span>${escapeHTML(item.message)}</span>
+            <small>${escapeHTML(item.date)}</small>
+          </div>
+        `).join("")
+      : "<p>Your learning activity will appear here.</p>";
+  }
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.toggle("active", page.id === id);
+    });
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === id
+      );
+    });
+
+    if (id === "syllabusPage") renderSyllabus();
+    if (id === "revisionPage") renderRevision();
+    if (id === "progressPage") renderProgress();
+    if (id === "mistakesPage") renderMistakes();
+  }
+
+  function applyTheme() {
+    document.body.classList.toggle("dark", state.theme === "dark");
+
+    const button = $("#themeToggle");
+    if (button) {
+      button.textContent = state.theme === "dark" ? "☀️" : "🌙";
+      button.setAttribute(
+        "aria-label",
+        state.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+  }
+
+  function applyLanguage() {
+    const translations = window.ABHAYAS_TRANSLATIONS || {};
+    const dictionary = translations[state.language] || translations.en || {};
+
+    document.documentElement.lang = state.language;
+    document.documentElement.dir =
+      ["ar", "ur"].includes(state.language) ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      if (dictionary[key]) element.textContent = dictionary[key];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+      const key = element.dataset.i18nPlaceholder;
+      if (dictionary[key]) element.placeholder = dictionary[key];
+    });
+  }
+
+  function setupFilters() {
+    const grade = $("#studentGrade");
+    const board = $("#studentBoard");
+
+    if (grade) {
+      grade.addEventListener("change", () => {
+        state.grade = grade.value;
+        save();
+        refresh();
+      });
+    }
+
+    if (board) {
+      board.addEventListener("change", () => {
+        state.board = board.value;
+        save();
+        refresh();
+      });
+    }
+
+    const language = $("#studentLanguage");
+    if (language) {
+      language.addEventListener("change", () => {
+        state.language = language.value;
+        save();
+        applyLanguage();
+      });
+    }
+
+    const name = $("#studentName");
+    if (name) {
+      name.addEventListener("change", () => {
+        state.name = name.value.trim().slice(0, 50);
+        save();
+      });
+    }
+  }
+
+  function refresh() {
+    renderDashboard();
+    renderSyllabus();
+    renderRevision();
+    renderMistakes();
+    renderProgress();
+    renderActivity();
+  }
+
+  function bindEvents() {
+    document.addEventListener("click", event => {
+      const nav = event.target.closest("[data-page]");
+      if (nav) {
+        showPage(nav.dataset.page);
+        return;
+      }
+
+      const subject = event.target.closest("[data-subject]");
+      if (subject) {
+        const filter = $("#subjectFilter");
+        if (filter) {
+          filter.value = subject.dataset.subject;
+          filter.dispatchEvent(new Event("change"));
+        }
+        showPage("learnPage");
+        return;
+      }
+
+      const open = event.target.closest("[data-open-lesson]");
+      if (open) {
+        openLesson(open.dataset.openLesson);
+        return;
+      }
+
+      const answer = event.target.closest("[data-answer]");
+      if (answer) {
+        answerQuestion(Number(answer.dataset.answer));
+      }
+    });
+
+    const theme = $("#themeToggle");
+    if (theme) {
+      theme.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        save();
+        applyTheme();
+      });
+    }
+
+    const search = $("#syllabusSearch");
+    if (search) {
+      search.addEventListener("input", () => {
+        const query = search.value.toLowerCase();
+
+        document.querySelectorAll("#syllabusList .lesson-card").forEach(card => {
+          card.hidden = !card.textContent.toLowerCase().includes(query);
+        });
+      });
+    }
+
+    const subjectFilter = $("#subjectFilter");
+    if (subjectFilter) {
+      subjectFilter.addEventListener("change", () => {
+        const selected = subjectFilter.value;
+
+        document.querySelectorAll("#syllabusList .lesson-card").forEach(card => {
+          card.hidden = selected !== "all" &&
+            !card.textContent.toLowerCase().includes(
+              getSubjectName(selected).toLowerCase()
+            );
+        });
+      });
+    }
+
+    const dailyGoal = $("#dailyGoalSelect");
+    if (dailyGoal) {
+      dailyGoal.addEventListener("change", () => {
+        state.dailyGoal = Math.max(1, Math.min(10, Number(dailyGoal.value) || 3));
+        save();
+        renderDashboard();
+      });
+    }
+  }
+
+  function init() {
+    renderProfile();
+    applyTheme();
+    applyLanguage();
+    setupFilters();
+    bindEvents();
+    refresh();
+  }
+
   init();
+
+  // Optional public methods for future modules.
+  window.ABHYAS = {
+    showPage,
+    refresh,
+    openLesson,
+    getSyllabus,
+    getState: () => ({ ...state }),
+    recordActivity
+  };
 })();
