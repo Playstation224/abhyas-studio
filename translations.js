@@ -1,0 +1,6 @@
+/* Interface translations. Lesson content remains authored in English in this starter. */
+window.ABHAYAS_TRANSLATIONS = {
+  en:{navHome:"Home",navLearn:"Learn",navPractice:"Practice",navBridge:"Language Bridge",navNotebook:"My Notebook",navProgress:"My Progress",eyebrow:"YOUR LEARNING SPACE",hello:"Hello!",heroCopy:"Explore school topics, practise at your pace, and learn in the language that works for you.",startLearning:"Start learning"},
+  hi:{navHome:"होम",navLearn:"सीखें",navPractice:"अभ्यास",navBridge:"भाषा सेतु",navNotebook:"मेरी नोटबुक",navProgress:"मेरी प्रगति",eyebrow:"आपकी सीखने की जगह",hello:"नमस्ते!",heroCopy:"स्कूल के विषय खोजें, अपनी गति से अभ्यास करें और अपनी पसंदीदा भाषा में सीखें।",startLearning:"सीखना शुरू करें"},
+  mr:{navHome:"मुख्यपृष्ठ",navLearn:"शिका",navPractice:"सराव",navBridge:"भाषा सेतू",navNotebook:"माझी वही",navProgress:"माझी प्रगती",eyebrow:"तुमची शिकण्याची जागा",hello:"नमस्कार!",heroCopy:"शालेय विषय समजून घ्या, स्वतःच्या गतीने सराव करा आणि आवडत्या भाषेत शिका.",startLearning:"शिकायला सुरुवात करा"}
+};

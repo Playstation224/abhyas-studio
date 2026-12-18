@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b4bdb">
+  <meta name="description" content="Abhyas Studio — friendly, multilingual learning for Grades 1–12.">
+  <title>Abhyas Studio | Learn with confidence</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="translations.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Abhyas Studio home">
+      <span class="brand-mark">अ</span>
+      <span><strong>Abhyas Studio</strong><small>Learn with confidence</small></span>
+    </a>
+    <div class="top-actions">
+      <label class="sr-only" for="languageSelect">Choose language</label>
+      <select id="languageSelect" class="select compact">
+        <option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option>
+      </select>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch theme">☾</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="profile-card">
+        <div class="avatar" aria-hidden="true">A</div>
+        <div><strong id="welcomeName">Hello, learner!</strong><small>Your learning space</small></div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="home"><span>⌂</span><span data-i18n="navHome">Home</span></button>
+        <button class="nav-item" data-page="learn"><span>▤</span><span data-i18n="navLearn">Learn</span></button>
+        <button class="nav-item" data-page="practice"><span>✎</span><span data-i18n="navPractice">Practice</span></button>
+        <button class="nav-item" data-page="bridge"><span>文</span><span data-i18n="navBridge">Language Bridge</span></button>
+        <button class="nav-item" data-page="notebook"><span>▣</span><span data-i18n="navNotebook">My Notebook</span></button>
+        <button class="nav-item" data-page="progress"><span>▥</span><span data-i18n="navProgress">My Progress</span></button>
+      </nav>
+      <div class="sidebar-note"><span>✦</span><p>Small steps every day lead to big discoveries.</p></div>
+      <div class="sidebar-footer">Abhyas Studio · Learning prototype</div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <section id="page-home" class="page active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">YOUR LEARNING SPACE</p>
+            <h1><span data-i18n="hello">Hello!</span> <span id="learnerGreeting">Ready to learn?</span></h1>
+            <p class="hero-copy" data-i18n="heroCopy">Explore school topics, practise at your pace, and learn in the language that works for you.</p>
+            <button class="button button-light" data-go="learn" data-i18n="startLearning">Start learning <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="book-illustration"><span>✦</span><b>अ</b><i>✎</i></div>
+            <span class="float float-a">π</span><span class="float float-b">★</span><span class="float float-c">∑</span>
+          </div>
+        </div>
+
+        <div class="setup-panel panel">
+          <div class="section-heading"><div><p class="eyebrow">PERSONALISE YOUR SPACE</p><h2>Set up your learning</h2></div><span class="pill">You can change this anytime</span></div>
+          <div class="setup-grid">
+            <label>Your name<input id="learnerName" class="input" maxlength="24" placeholder="What should we call you?"></label>
+            <label>Grade<select id="gradeSelect" class="select"></select></label>
+            <label>Curriculum<select id="boardSelect" class="select"><option>CBSE</option><option>ICSE</option><option>Maharashtra SSC</option></select></label>
+            <label>Learning language<select id="setupLanguage" class="select"><option value="en">English</option><option value="hi">Hindi</option><option value="mr">Marathi</option></select></label>
+          </div>
+          <button class="button" id="saveSetup">Save my settings</button>
+          <p class="helper-text" id="setupMessage" role="status">Your settings are saved on this device.</p>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR STUDY PLAN</p><h2>Choose a subject</h2></div><button class="text-button" data-go="learn">See all topics →</button></div>
+        <div class="subject-grid" id="homeSubjects"></div>
+        <div class="two-column">
+          <article class="panel">
+            <div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Continue learning</h2></div><span class="mini-icon">↗</span></div>
+            <div id="continueCard" class="continue-card"><div class="continue-symbol">📘</div><div><strong>Discover your first lesson</strong><p>Choose a subject to begin.</p></div><button class="button button-small" data-go="learn">Explore</button></div>
+          </article>
+          <article class="panel encouragement"><div class="sparkle">✦</div><p class="eyebrow">A KIND REMINDER</p><h2>Progress, not perfection.</h2><p>It is okay to make mistakes. Every attempt helps your brain build new connections.</p></article>
+        </div>
+      </section>
+
+      <section id="page-learn" class="page">
+        <div class="page-heading"><p class="eyebrow">EXPLORE AND UNDERSTAND</p><h1>Learn something new</h1><p>Choose a subject and explore a bite-sized lesson.</p></div>
+        <div class="filter-row"><label>Subject<select id="subjectFilter" class="select"><option value="all">All subjects</option></select></label><label>Find a topic<input id="topicSearch" class="input" placeholder="Search topics…"></label></div>
+        <div id="lessonGrid" class="lesson-grid"></div>
+      </section>
+
+      <section id="page-practice" class="page">
+        <div class="page-heading"><p class="eyebrow">TRY IT YOURSELF</p><h1>Practice zone</h1><p>Short quizzes help you check what you understand.</p></div>
+        <div class="practice-layout">
+          <div class="panel practice-card">
+            <div class="section-heading"><div><p class="eyebrow">QUICK QUIZ</p><h2 id="quizTitle">Ready for a question?</h2></div><span class="pill" id="quizCounter">Question 1</span></div>
+            <div id="quizArea"><p>Choose a subject to begin a short practice round.</p><div class="quiz-subjects" id="quizSubjectButtons"></div></div>
+          </div>
+          <aside class="panel tip-panel"><div class="tip-icon">💡</div><h2>Study tip</h2><p>Try answering from memory before checking your notes. Then explain the idea in your own words.</p></aside>
+        </div>
+      </section>
+
+      <section id="page-bridge" class="page">
+        <div class="page-heading"><p class="eyebrow">LEARN ACROSS LANGUAGES</p><h1>Language Bridge</h1><p>Understand important school words with simple meanings and examples.</p></div>
+        <div class="panel bridge-panel">
+          <div class="filter-row"><label>Topic<select id="glossaryTopic" class="select"><option value="science">Science</option><option value="math">Mathematics</option><option value="english">English</option></select></label><label>Search a word<input id="glossarySearch" class="input" placeholder="For example, photosynthesis"></label></div>
+          <div id="glossaryList" class="glossary-list"></div>
+        </div>
+        <div class="panel"><p class="eyebrow">READ ALOUD</p><h2>Listen to a word</h2><p class="muted">Select a word in the glossary and use the speaker button. Speech availability depends on your browser and device.</p><div id="speechStatus" class="helper-text" role="status">Text-to-speech is ready when supported.</div></div>
+      </section>
+
+      <section id="page-notebook" class="page">
+        <div class="page-heading"><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>My Notebook</h1><p>Save questions, useful notes and flashcards for revision.</p></div>
+        <div class="notebook-grid">
+          <div class="panel"><h2>Add a note</h2><label>What did you learn?<input id="noteTitle" class="input" maxlength="80" placeholder="Give your note a title"></label><label>Your note<textarea id="noteBody" class="input textarea" rows="4" maxlength="1500" placeholder="Write in your own words…"></textarea></label><button class="button" id="addNote">Save note</button><div id="notesList" class="saved-list"></div></div>
+          <div class="panel"><h2>Flashcards</h2><p class="muted">Make a small set of question-and-answer cards.</p><label>Question<input id="flashQuestion" class="input" maxlength="180" placeholder="What do you want to remember?"></label><label>Answer<textarea id="flashAnswer" class="input textarea" rows="3" maxlength="400" placeholder="Write the answer…"></textarea></label><button class="button" id="addFlashcard">Create flashcard</button><div id="flashcardList" class="saved-list"></div></div>
+        </div>
+      </section>
+
+      <section id="page-progress" class="page">
+        <div class="page-heading"><p class="eyebrow">NOTICE YOUR GROWTH</p><h1>My Progress</h1><p>Your activity is a guide to what you have explored—not a judgement of your ability.</p></div>
+        <div class="stats-grid"><article class="stat-card"><span>📚</span><strong id="statLessons">0</strong><small>Lessons explored</small></article><article class="stat-card"><span>✓</span><strong id="statQuizzes">0</strong><small>Quiz questions tried</small></article><article class="stat-card"><span>✎</span><strong id="statNotes">0</strong><small>Notes saved</small></article></div>
+        <div class="panel"><div class="section-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recently explored</h2></div><button id="resetProgress" class="text-button danger-text">Reset device progress</button></div><div id="activityList" class="activity-list"></div><p class="helper-text">Progress is stored locally in this browser. It is not synced to an account or shared with a teacher.</p></div>
+      </section>
+
+      <section id="page-lesson" class="page">
+        <button class="back-button" id="backToLearn">← Back to topics</button>
+        <article class="panel lesson-detail">
+          <p class="eyebrow" id="lessonSubjectLabel">LESSON</p><h1 id="lessonTitle">Lesson title</h1><p class="lesson-intro" id="lessonIntro"></p>
+          <div id="lessonBody" class="lesson-body"></div>
+          <div class="lesson-actions"><button class="button" id="markLesson">Mark as explored ✓</button><button class="button button-outline" id="lessonReadAloud">Read lesson aloud</button></div>
+          <div class="reflection-box"><h2>Check your understanding</h2><p id="lessonQuestion"></p><div id="lessonOptions" class="answer-options"></div><div id="lessonFeedback" class="feedback" role="status"></div></div>
+        </article>
+      </section>
+
+      <footer class="main-footer"><span>© <span id="year"></span> Abhyas Studio</span><span>Curiosity • Practice • Progress</span><span>Learning support, not a replacement for your school textbook.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="wordDialog" class="word-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><p class="eyebrow">WORD EXPLORER</p><h2 id="dialogWord"></h2><p id="dialogMeaning"></p><p class="muted" id="dialogTranslation"></p><p id="dialogExample"></p><button class="button button-small" id="dialogSpeak">🔊 Listen</button></dialog>
+</body>
+</html>
