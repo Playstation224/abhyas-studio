@@ -933,10 +933,30 @@
         return;
       }
 
+      // Open a lesson first, before checking subject cards.
+      const open = event.target.closest("[data-open-lesson]");
+      if (open) {
+        event.stopPropagation();
+        renderLesson(open.dataset.openLesson);
+        return;
+      }
+
+      // Subject selection.
       const subject = event.target.closest("[data-subject]");
       if (subject) {
         const filter = $("#subjectFilter");
-        if (filter) filter.value = subject.dataset.subject;
+
+        if (filter) {
+          const subjectMap = {
+            math: "Mathematics",
+            english: "English",
+            science: "Science",
+            social: "Social Science"
+          };
+
+          filter.value = subjectMap[subject.dataset.subject] || "all";
+        }
+
         showPage("learnPage");
         renderLessons();
         return;
