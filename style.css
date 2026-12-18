@@ -13,3 +13,81 @@ body.dark{--bg:#171725;--surface:#222235;--ink:#f1f0fb;--muted:#aaa9c0;--line:#3
 @media(max-width:430px){.lesson-grid{grid-template-columns:1fr}.setup-grid{grid-template-columns:1fr}.subject-grid{gap:9px}.subject-card{padding:13px;min-height:132px}.section-heading{align-items:flex-start}.pill{max-width:130px;text-align:center}.hero h1{font-size:27px}.brand strong{font-size:15px}.brand small{font-size:10px}.select.compact{max-width:112px}.main-footer span:last-child{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 [dir="rtl"] body{text-align:right}[dir="rtl"] .nav-item{text-align:right}[dir="rtl"] .lesson-body .concept-box{border-left:0;border-right:4px solid var(--primary);border-radius:12px 0 0 12px}
+
+/* ABHYAS STUDIO — NEW LEARNING MODULES */
+
+.progress-track {
+  height: 9px;
+  border-radius: 20px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6556e8, #9589ff);
+  border-radius: inherit;
+  transition: width .3s ease;
+}
+
+#syllabusList {
+  margin-top: 18px;
+}
+
+#dailyPlan,
+#revisionList,
+#mistakeList,
+#masteryMap,
+#activityList {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#syllabusList .lesson-card {
+  min-width: 0;
+}
+
+#syllabusList .lesson-card[hidden] {
+  display: none;
+}
+
+#dailyPlanSummary {
+  margin-top: 15px;
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 14px;
+}
+
+#dailyPlanSummary strong {
+  font-size: 25px;
+  display: block;
+}
+
+#dailyPlanSummary span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+body.dark .progress-track {
+  background: #3a3951;
+}
+
+body.dark .progress-fill {
+  background: linear-gradient(90deg, #8c80ff, #b4aaff);
+}
+
+[dir="rtl"] .activity-row {
+  text-align: right;
+}
+
+[dir="rtl"] .back-button {
+  text-align: right;
+}
+
+@media(max-width:600px) {
+  #syllabusList {
+    grid-template-columns: 1fr;
+  }
+}
